@@ -3,14 +3,16 @@ Summary(pl.UTF-8):	Słownik orija dla aspella
 Name:		aspell-or
 Version:	0.03
 %define	subv	1
-Release:	3
+Release:	4
 License:	GPL v2+
 Group:		Applications/Text
-Source0:	http://ftp.gnu.org/gnu/aspell/dict/or/aspell6-or-%{version}-%{subv}.tar.bz2
+Source0:	https://ftp.gnu.org/gnu/aspell/dict/or/aspell6-or-%{version}-%{subv}.tar.bz2
 # Source0-md5:	6c9d702607eaa43ef665007c4b857ba4
 URL:		http://aspell.sourceforge.net/
-BuildRequires:	aspell >= 3:0.60
-Requires:	aspell >= 3:0.60
+# first release with dictionary hashes independent of size_t
+BuildRequires:	aspell >= 3:0.60.8.3-2
+BuildRequires:	which
+Requires:	aspell >= 3:0.60.8.3-2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
